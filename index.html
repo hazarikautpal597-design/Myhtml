@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register & Login</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+}
+.container{
+    width:320px;
+    margin:80px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px #ccc;
+    text-align:center;
+}
+input, button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+button:hover{
+    background:#0056b3;
+}
+a{
+    display:block;
+    margin-top:10px;
+    color:#007bff;
+    cursor:pointer;
+    text-decoration:none;
+}
+.hidden{display:none;}
+.bot{
+    padding:10px;
+    border:1px solid #ddd;
+    margin-top:10px;
+    cursor:pointer;
+}
+.channel-btn{
+    background:#28a745;
+}
+.channel-btn:hover{
+    background:#1e7e34;
+}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+<div class="container" id="registerBox">
+<h2>Register</h2>
+<input type="email" id="regEmail" placeholder="Gmail">
+<input type="password" id="regPass" placeholder="Password">
+<input type="password" id="regCPass" placeholder="Confirm Password">
+<button onclick="register()">Register</button>
+
+<a onclick="showLogin()">Already have an account? Login</a>
+</div>
+
+<!-- LOGIN -->
+<div class="container hidden" id="loginBox">
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Gmail">
+<input type="password" id="loginPass" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<a onclick="showRegister()">New user? Register</a>
+</div>
+
+<!-- BOT LIST -->
+<div class="container hidden" id="botBox">
+<h2>My Telegram Bots</h2>
+
+<div class="bot" onclick="openBot()">
+🤖 My Telegram Bot
+</div>
+
+<button class="channel-btn" onclick="openChannel()">
+📢 Join Telegram Channel
+</button>
+
+</div>
+
+<!-- BOT DETAILS -->
+<div class="container hidden" id="botDetails">
+<h2>Bot Details</h2>
+<button onclick="showView()">Bot View</button>
+<button onclick="showCode()">Bot Code</button>
+
+<div id="botResult" style="margin-top:15px;"></div>
+
+<button onclick="backToBots()">⬅ Back</button>
+</div>
+
+<script>
+function showLogin(){
+    registerBox.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+}
+
+function showRegister(){
+    loginBox.classList.add("hidden");
+    registerBox.classList.remove("hidden");
+}
+
+function register(){
+    let email = regEmail.value;
+    let pass = regPass.value;
+    let cpass = regCPass.value;
+
+    if(email=="" || pass==""){
+        alert("Fill all fields");
+        return;
+    }
+    if(pass !== cpass){
+        alert("Password not match");
+        return;
+    }
+
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", pass);
+
+    alert("Registered Successfully");
+    showLogin();
+}
+
+function login(){
+    let email = loginEmail.value;
+    let pass = loginPass.value;
+
+    if(email === localStorage.getItem("email") &&
+       pass === localStorage.getItem("password")){
+        loginBox.classList.add("hidden");
+        botBox.classList.remove("hidden");
+    }else{
+        alert("Wrong login details");
+    }
+}
+
+function openBot(){
+    botBox.classList.add("hidden");
+    botDetails.classList.remove("hidden");
+}
+
+function backToBots(){
+    botDetails.classList.add("hidden");
+    botBox.classList.remove("hidden");
+}
+
+function showView(){
+    document.getElementById("botResult").innerHTML =
+    `<a href="https://t.me/YOUR_BOT_USERNAME" target="_blank">
+     Open Telegram Bot</a>`;
+}
+
+function showCode(){
+    document.getElementById("botResult").innerHTML =
+    `Contact me on Telegram:<br>
+     <b>https://t.me/YOUR_USERNAME</b>`;
+}
+
+function openChannel(){
+    window.open("https://t.me/YOUR_CHANNEL_USERNAME","_blank");
+}
+</script>
+
+</body>
+</html>
